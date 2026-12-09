@@ -1,95 +1,181 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { epochen } from "@/lib/epochen";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (s: Record<string, unknown>): { slide?: number } => {
+    const n = Number(s["slide"]);
+    return Number.isFinite(n) && n > 1 ? { slide: Math.floor(n) } : {};
+  },
   head: () => ({
     meta: [
-      { title: "Kirchenbau-Epochen – einfach erklärt" },
-      { name: "description", content: "Romanik, Gotik, Barock und mehr: Kirchenbau-Epochen einfach erklärt." },
-      { property: "og:title", content: "Kirchenbau-Epochen – einfach erklärt" },
-      { property: "og:description", content: "Romanik, Gotik, Barock und mehr: Kirchenbau-Epochen einfach erklärt." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { title: "Kirchenbau durch die Epochen – Präsentation" },
+      { name: "description", content: "Präsentation: Romanik, Gotik, Renaissance, Barock, Klassizismus und Moderne im Kirchenbau." },
+      { property: "og:title", content: "Kirchenbau durch die Epochen – Präsentation" },
+      { property: "og:description", content: "Präsentation: Kirchenbau-Epochen von der Romanik bis zur Moderne." },
     ],
   }),
-  component: Index,
+  component: Praesentation,
 });
 
-function Index() {
-  const [aktiv, setAktiv] = useState(0);
-  const e = epochen[aktiv] ?? epochen[0]!;
+type Folie = { titel: string; inhalt: ReactNode };
+
+function Rahmen({ kicker, titel, children }: { kicker?: string; titel: string; children?: ReactNode }) {
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
-      <header className="border-b border-border bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-5xl px-5 py-12 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">Architekturgeschichte</p>
-          <h1 className="mt-3 font-serif text-4xl font-bold sm:text-5xl">Kirchenbau durch die Epochen</h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm opacity-85">Von der Romanik bis zur Moderne – Merkmale, Fachbegriffe und Beispiele im Überblick.</p>
+    <div className="flex h-full flex-col px-[140px] pb-[110px] pt-[110px]">
+      {kicker && <p className="text-[24px] font-semibold uppercase tracking-[0.2em] text-accent">{kicker}</p>}
+      <h2 className="mt-4 font-serif text-[96px] font-bold leading-none text-primary">{titel}</h2>
+      <div className="mt-16 flex-1">{children}</div>
+    </div>
+  );
+}
+
+function Liste({ punkte }: { punkte: string[] }) {
+  return (
+    <ul className="space-y-7">
+      {punkte.map((p) => (
+        <li key={p} className="flex gap-6 text-[38px] leading-snug">
+          <span className="mt-[18px] h-4 w-4 shrink-0 rotate-45 bg-accent" />
+          <span>{p}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const folien: Folie[] = [
+  {
+    titel: "Kirchenbau durch die Epochen",
+    inhalt: (
+      <div className="flex h-full flex-col items-center justify-center bg-primary text-center text-primary-foreground">
+        <p className="text-[26px] font-semibold uppercase tracking-[0.3em] text-accent">Architekturgeschichte</p>
+        <h1 className="mt-8 font-serif text-[130px] font-bold leading-none">Kirchenbau durch die Epochen</h1>
+        <p className="mt-10 text-[40px] opacity-85">Von der Romanik bis zur Moderne</p>
+      </div>
+    ),
+  },
+  {
+    titel: "Überblick",
+    inhalt: (
+      <Rahmen kicker="Überblick" titel="Sechs Epochen">
+        <div className="relative grid grid-cols-6 gap-6 pt-10">
+          <div className="absolute left-0 right-0 top-[58px] h-[3px] bg-border" />
+          {epochen.map((e) => (
+            <div key={e.id} className="relative flex flex-col items-center text-center">
+              <span className="h-9 w-9 rounded-full border-4 border-primary bg-accent" />
+              <p className="mt-6 font-serif text-[40px] font-bold leading-tight">{e.name}</p>
+              <p className="mt-2 text-[26px] text-muted-foreground">{e.zeit}</p>
+            </div>
+          ))}
         </div>
-      </header>
-
-      <main className="mx-auto max-w-5xl px-5 py-8">
-        <nav aria-label="Zeitstrahl der Epochen" className="relative">
-          <div className="absolute left-0 right-0 top-[11px] hidden h-px bg-border sm:block" />
-          <ol className="grid grid-cols-2 gap-3 sm:grid-cols-6">
-            {epochen.map((ep, i) => (
-              <li key={ep.id}>
-                <button onClick={() => setAktiv(i)} aria-pressed={i === aktiv} className="group relative flex w-full flex-col items-center text-center">
-                  <span className={`z-10 h-6 w-6 rounded-full border-2 transition ${i === aktiv ? "border-primary bg-accent" : "border-border bg-card group-hover:border-primary"}`} />
-                  <span className={`mt-2 font-serif text-lg leading-tight ${i === aktiv ? "font-bold text-primary" : "text-foreground"}`}>{ep.name}</span>
-                  <span className="text-xs text-muted-foreground">{ep.zeit}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <article className="mt-10 overflow-hidden rounded-t-[3rem] border border-border bg-card shadow-sm">
-          <div className="border-b border-border px-6 pb-6 pt-10 text-center sm:px-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Epoche {aktiv + 1} von {epochen.length} · {e.zeit}</p>
-            <h2 className="mt-2 font-serif text-4xl font-bold text-primary">{e.name}</h2>
-            <p className="mx-auto mt-4 max-w-2xl leading-relaxed">{e.text}</p>
-          </div>
-
-          <div className="grid gap-8 px-6 py-8 sm:px-10 md:grid-cols-2">
-            <section>
-              <h3 className="font-serif text-2xl font-semibold">Woran erkennt man sie?</h3>
-              <ul className="mt-3 space-y-2">
-                {e.typisch.map((t) => (
-                  <li key={t} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" /><span>{t}</span></li>
+      </Rahmen>
+    ),
+  },
+  ...epochen.flatMap((e, i): Folie[] => [
+    {
+      titel: e.name,
+      inhalt: (
+        <Rahmen kicker={`Epoche ${i + 1} · ${e.zeit}`} titel={e.name}>
+          <p className="max-w-[1450px] text-[42px] leading-relaxed">{e.text}</p>
+        </Rahmen>
+      ),
+    },
+    {
+      titel: `${e.name}: Merkmale`,
+      inhalt: (
+        <Rahmen kicker={e.name} titel="Merkmale & Beispiele">
+          <div className="grid grid-cols-[1.3fr_1fr] gap-20">
+            <Liste punkte={e.typisch.slice(0, 5)} />
+            <div className="rounded-[32px] bg-muted p-12">
+              <p className="text-[24px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Bekannte Kirchen</p>
+              <ul className="mt-8 space-y-6">
+                {e.beispiele.slice(0, 4).map((b) => (
+                  <li key={b} className="border-l-4 border-accent pl-6 text-[32px] leading-snug">{b}</li>
                 ))}
               </ul>
-              <h3 className="mt-8 font-serif text-2xl font-semibold">Bekannte Beispiele</h3>
-              <ul className="mt-3 space-y-2">
-                {e.beispiele.map((b) => (
-                  <li key={b} className="border-l-2 border-accent pl-3 text-sm">{b}</li>
-                ))}
-              </ul>
-            </section>
-            <section>
-              <h3 className="font-serif text-2xl font-semibold">Fachbegriffe</h3>
-              <dl className="mt-3 divide-y divide-border rounded-lg border border-border bg-muted">
-                {e.begriffe.map(([b, d]) => (
-                  <div key={b} className="px-4 py-3">
-                    <dt className="font-semibold text-primary">{b}</dt>
-                    <dd className="text-sm text-muted-foreground">{d}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="mt-6 rounded-lg bg-primary p-4 text-primary-foreground">
-                <p className="text-xs font-semibold uppercase tracking-widest text-accent">Merksatz</p>
-                <p className="mt-1 font-serif text-lg">{e.merksatz}</p>
-              </div>
-            </section>
+            </div>
           </div>
-        </article>
+        </Rahmen>
+      ),
+    },
+  ]),
+  {
+    titel: "Danke",
+    inhalt: (
+      <div className="flex h-full flex-col items-center justify-center bg-primary text-center text-primary-foreground">
+        <h2 className="font-serif text-[140px] font-bold">Danke fürs Zuhören!</h2>
+        <p className="mt-8 text-[44px] opacity-85">Habt ihr Fragen?</p>
+      </div>
+    ),
+  },
+];
 
-        <div className="mt-6 flex justify-between gap-3">
-          <button disabled={aktiv === 0} onClick={() => setAktiv(aktiv - 1)} className="rounded-lg border border-border bg-card px-5 py-2.5 font-medium disabled:opacity-40">← {epochen[aktiv - 1]?.name ?? "Zurück"}</button>
-          <button disabled={aktiv === epochen.length - 1} onClick={() => setAktiv(aktiv + 1)} className="rounded-lg bg-primary px-5 py-2.5 font-medium text-primary-foreground disabled:opacity-40">{epochen[aktiv + 1]?.name ?? "Weiter"} →</button>
+function Praesentation() {
+  const { slide } = Route.useSearch();
+  const navigate = useNavigate({ from: "/" });
+  const index = Math.min(Math.max((slide ?? 1) - 1, 0), folien.length - 1);
+  const buehne = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.5);
+  const touchX = useRef<number | null>(null);
+
+  const gehe = (i: number) => {
+    const z = Math.min(Math.max(i, 0), folien.length - 1);
+    navigate({ search: z === 0 ? {} : { slide: z + 1 }, replace: true });
+  };
+
+  useEffect(() => {
+    const el = buehne.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setScale(Math.min(el.clientWidth / 1920, el.clientHeight / 1080)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.title = `${index + 1}/${folien.length} – ${folien[index]!.titel}`;
+    const onKey = (ev: KeyboardEvent) => {
+      if (["ArrowRight", "ArrowDown", " ", "PageDown"].includes(ev.key)) { ev.preventDefault(); gehe(index + 1); }
+      if (["ArrowLeft", "ArrowUp", "PageUp"].includes(ev.key)) { ev.preventDefault(); gehe(index - 1); }
+      if (ev.key === "f" || ev.key === "F5") { ev.preventDefault(); vollbild(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const vollbild = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen();
+  };
+
+  return (
+    <div className="flex h-screen flex-col bg-foreground font-sans">
+      <div
+        ref={buehne}
+        className="relative flex-1 overflow-hidden"
+        onClick={() => gehe(index + 1)}
+        onTouchStart={(ev) => (touchX.current = ev.touches[0]?.clientX ?? null)}
+        onTouchEnd={(ev) => {
+          const start = touchX.current;
+          const end = ev.changedTouches[0]?.clientX;
+          if (start == null || end == null) return;
+          if (end - start < -50) gehe(index + 1);
+          if (end - start > 50) gehe(index - 1);
+        }}
+      >
+        <div
+          className="absolute left-1/2 top-1/2 h-[1080px] w-[1920px] overflow-hidden bg-card text-foreground"
+          style={{ marginLeft: -960, marginTop: -540, transform: `scale(${scale})` }}
+        >
+          {folien[index]!.inhalt}
+          <p className="absolute bottom-10 right-14 text-[22px] text-muted-foreground">{index + 1} / {folien.length}</p>
         </div>
-      </main>
+      </div>
+      <div className="flex items-center justify-center gap-3 bg-foreground py-3 text-sm text-background">
+        <button onClick={() => gehe(index - 1)} disabled={index === 0} className="rounded-md px-4 py-2 hover:bg-background/10 disabled:opacity-30">← Zurück</button>
+        <span className="w-16 text-center tabular-nums">{index + 1} / {folien.length}</span>
+        <button onClick={() => gehe(index + 1)} disabled={index === folien.length - 1} className="rounded-md px-4 py-2 hover:bg-background/10 disabled:opacity-30">Weiter →</button>
+        <button onClick={vollbild} className="ml-4 rounded-md bg-accent px-4 py-2 font-medium text-accent-foreground">Vollbild</button>
+      </div>
     </div>
   );
 }
