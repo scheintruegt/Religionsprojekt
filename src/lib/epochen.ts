@@ -1,0 +1,28 @@
+export type Epoche = { id: string; name: string; zeit: string; text: string; typisch: string[]; beispiele: string[] };
+
+export const epochen: Epoche[] = [
+  { id: "romanik", name: "Romanik", zeit: "ca. 1000 – 1200",
+    text: "In Europa war es politisch und wirtschaftlich ruhiger, deshalb wurde viel gebaut. Der Name erinnert an die Römer, aber eigentlich hat sich der Stil aus älteren Bauweisen in West- und Mitteleuropa entwickelt. Romanische Kirchen sehen dick, schwer und massiv aus – fast wie Burgen.",
+    typisch: ["Rundbögen", "dicke, schwere Mauern und kleine Fenster", "großer Westbau (Westwerk) am Eingang", "runde oder achteckige Türme", "Würfelkapitelle oben auf den Säulen", "erst flache Holzdecken, später Kreuzgratgewölbe", "Zwerggalerie als Schmuck"],
+    beispiele: ["Abteikirche Saint-Savin (Frankreich)", "Abteikirche Bursfelde (ab 1093)", "Saint-Sernin in Toulouse (um 1100)", "Notre-Dame-la-Grande in Poitiers (1150)", "Kathedrale von Ely (England)"] },
+  { id: "gotik", name: "Gotik", zeit: "ab ca. 1140",
+    text: "Die Gotik begann um 1140 in der Gegend um Paris und verbreitete sich in ganz Europa. Am längsten hielt sie sich in England. Neue Bautechnik machte dicke Mauern unnötig. So wurden die Kirchen höher, heller und hatten riesige Fenster. Weil viele Städte reich wurden, baute man auch große Stadtkirchen. Manche Türme waren so gewagt, dass sie eingestürzt sind!",
+    typisch: ["Spitzbögen", "Kreuzrippengewölbe", "Strebepfeiler außen, die das Gebäude stützen", "große, bunte Glasfenster und Rosetten", "sehr hohe Kirchenschiffe und Türme", "schlanke Säulen", "oft Hallenkirchen (alle Gewölbe gleich hoch)"],
+    beispiele: ["Notre-Dame de Paris", "Kathedrale von Reims", "Kathedrale von Chartres", "Kölner Dom (erst im 19. Jh. fertig)", "Ulmer Münster", "Freiburger Münster"] },
+  { id: "renaissance", name: "Nachgotik & Renaissance", zeit: "15. – 16. Jahrhundert",
+    text: "Durch Humanismus und Reformation hat sich die Gesellschaft verändert – und damit auch der Kirchenbau. Man hat noch gotische Formen benutzt, aber sie wurden einfacher. Dazu kamen Säulen wie in der Antike. Die Protestanten bauten Kirchen, in denen alle gut zur Kanzel sehen und hören konnten, weil die Predigt bei ihnen besonders wichtig war.",
+    typisch: ["vereinfachte gotische Formen", "Hallenkirchen und Saalkirchen statt Basilika", "antike Säulen und Kapitelle", "einheitlicher, ruhiger Raum", "Predigtkirchen und Querkirchen (evangelisch)"],
+    beispiele: ["Kathedrale von Orléans (Baubeginn 1601)"] },
+  { id: "barock", name: "Barock", zeit: "ab ca. 1575",
+    text: "Nach dem Konzil von Trient (1545–1563) wollte die katholische Kirche wieder stärker werden (Gegenreformation). Von Italien aus verbreitete sich der Barock in ganz Europa und sogar in die Kolonien. Barockkirchen sollen beeindrucken: alles ist prunkvoll, verziert und wirkt wie ein großes Gesamtkunstwerk.",
+    typisch: ["große Kuppeln", "sehr viel Schmuck, Stuck und Gold", "Deckenmalereien (Fresken), die wie echt wirken", "Kirche als Gesamtkunstwerk", "eher Zentralbau statt langer Bau", "evangelisch: Querkirchen und Kanzelaltar"],
+    beispiele: ["Stiftskirche St. Gallen", "St.-Nikolaus-Kirche in Prag", "St.-Nikolaus-Kirche in Čakovec (Kroatien)", "Santa Maria Zobenigo in Venedig"] },
+  { id: "klassizismus", name: "Klassizismus & Historismus", zeit: "ab ca. 1789",
+    text: "Mit der Französischen Revolution endete der Barock. Die Aufklärung kam, und Kirchen waren nicht mehr die wichtigsten Gebäude. Man orientierte sich an der Antike. Später hat man alte Stile einfach nachgebaut: Neuromanik, Neugotik und Neurenaissance. Durch den Kolonialismus wurden solche Kirchen auf der ganzen Welt gebaut.",
+    typisch: ["Säulen wie bei griechischen und römischen Tempeln", "klare, schlichte Grundrisse statt verspielter Formen", "Kirchen als Blickfang am Ende großer Straßen", "Kopien alter Stile (Neugotik usw.)"],
+    beispiele: ["La Madeleine in Paris (1842)", "Mariahilfkirche in München (1839, neugotisch)"] },
+  { id: "moderne", name: "Moderne", zeit: "ab ca. 1900",
+    text: "Neue Technik und Wissenschaft machten neue Bauformen möglich. Gleichzeitig wurde die Gesellschaft weniger kirchlich und es gab Religionsfreiheit. Am meisten wurde nach dem Zweiten Weltkrieg gebaut. Moderne Kirchen sind sehr unterschiedlich, haben aber oft ein paar Dinge gemeinsam.",
+    typisch: ["Beton als Hauptbaustoff", "Materialien sieht man offen", "kaum Verzierungen", "neue, ungewöhnliche Formen"],
+    beispiele: ["Herz-Jesu-Kirche München (2000)", "Wotrubakirche Wien (1976)", "Wallfahrtsdom Neviges von Gottfried Böhm (1968)"] },
+];
