@@ -60,6 +60,14 @@ function Index() {
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Epoche {aktiv + 1} von {epochen.length} · {e.zeit}</p>
             <h2 className="mt-2 font-serif text-4xl font-bold text-primary">{e.name}</h2>
           </div>
+          <div className={`grid gap-4 px-6 pt-8 sm:px-10 ${e.bilder.length > 1 ? "sm:grid-cols-2" : ""}`}>
+            {e.bilder.map((b) => (
+              <figure key={b.src} className="overflow-hidden rounded-xl border border-border bg-muted">
+                <img src={b.src} alt={b.titel} referrerPolicy="no-referrer" loading={aktiv === 0 ? "eager" : "lazy"} className="aspect-[4/3] w-full object-cover" />
+                <figcaption className="px-4 py-2 text-sm text-muted-foreground">{b.titel}</figcaption>
+              </figure>
+            ))}
+          </div>
           <div className="grid gap-8 px-6 py-8 sm:px-10 md:grid-cols-2">
             <Punkte titel="Geschichte" punkte={e.stichpunkte} />
             <Punkte titel="Merkmale" punkte={e.typisch} />
@@ -71,6 +79,7 @@ function Index() {
           <button disabled={aktiv === 0} onClick={() => setAktiv(aktiv - 1)} className="rounded-lg border border-border bg-card px-5 py-2.5 font-medium disabled:opacity-40">← {epochen[aktiv - 1]?.name ?? "Zurück"}</button>
           <button disabled={aktiv === epochen.length - 1} onClick={() => setAktiv(aktiv + 1)} className="rounded-lg bg-primary px-5 py-2.5 font-medium text-primary-foreground disabled:opacity-40">{epochen[aktiv + 1]?.name ?? "Weiter"} →</button>
         </div>
+        <p className="mt-8 text-center text-xs text-muted-foreground">Bilder: Wikimedia Commons</p>
       </main>
     </div>
   );
