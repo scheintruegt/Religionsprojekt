@@ -53,8 +53,16 @@ function Index() {
                     return <li key={punkt} className="flex gap-3 text-base leading-relaxed"><span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" /><div className="min-w-0">{separator >= 0 ? <><strong className="font-semibold">{punkt.slice(0, separator)}:</strong> {punkt.slice(separator + 1)}</> : punkt}</div></li>;
                   })}
                 </ul>
-                <aside aria-label="Bildplätze" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                  {e.bildplaetze.map((titel) => <div key={titel} className="flex min-h-40 flex-col items-center justify-center rounded border border-border bg-muted px-5 py-6 text-center"><span className="text-xs uppercase tracking-wider text-muted-foreground">Bildplatzhalter</span><span className="mt-3 text-sm font-medium">{titel}</span></div>)}
+                <aside aria-label="Kirchenbilder" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                  {e.bilder.map((bild, i) => (
+                    <figure key={bild.titel} className="overflow-hidden rounded border border-border bg-muted">
+                      <img src={bild.src} alt={bild.titel} width={bild.breite} height={bild.hoehe} fetchPriority={i === 0 ? "high" : "auto"} loading={i === 0 ? "eager" : "lazy"} className="aspect-[4/3] h-auto w-full object-contain" />
+                      <figcaption className="border-t border-border bg-card px-3 py-3">
+                        <p className="text-sm font-medium">{bild.titel}</p>
+                        <a href={bild.quelle} target="_blank" rel="noopener noreferrer" className="mt-1 block text-xs leading-relaxed text-muted-foreground underline underline-offset-2">{bild.urheber} · {bild.lizenz} · Wikimedia Commons</a>
+                      </figcaption>
+                    </figure>
+                  ))}
                 </aside>
               </div>
             </>

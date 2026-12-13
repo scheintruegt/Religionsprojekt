@@ -33,3 +33,4 @@ use the editor.
 - Keep the school presentation palette in src/styles.css semantic tokens so the visual theme remains consistent.
 - Keep the epoch content in src/lib/epochen.ts and presentation markup in src/routes/index.tsx so visual revisions do not change educational content.
 - Keep the current section in the validated `folie` URL search parameter so shared links and reloads retain the presentation position.
+- Store church photos as CDN asset pointers and keep captions, dimensions, and license attribution with the epoch data so images remain stable and traceable.
