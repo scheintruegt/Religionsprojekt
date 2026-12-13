@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Presentation styling
+- Keep exhibition colors, gradients and shadows in src/styles.css semantic tokens so the visual theme remains consistent.
+- Keep the epoch content in src/lib/epochen.ts and presentation markup in src/routes/index.tsx so visual revisions do not change educational content.
