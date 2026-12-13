@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Presentation styling
-- Keep exhibition colors, gradients and shadows in src/styles.css semantic tokens so the visual theme remains consistent.
+- Keep the school presentation palette in src/styles.css semantic tokens so the visual theme remains consistent.
 - Keep the epoch content in src/lib/epochen.ts and presentation markup in src/routes/index.tsx so visual revisions do not change educational content.
+- Keep the current section in the validated `folie` URL search parameter so shared links and reloads retain the presentation position.
