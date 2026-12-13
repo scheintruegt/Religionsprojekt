@@ -33,8 +33,8 @@ export const folien: Schulfolie[] = [
       "Ausstattung: Formenreichere Skulpturen und Glasmalerei mit epischeren Motiven.",
       "Beispiele: Abteikirche Saint-Savin (Westfrankreich, Tonnengewölbe mit Gurtbögen), Abteikirche Bursfelde (ab 1093, flache Decken), Saint-Sernin in Toulouse (um 1100, Rundbögen & Kreuzgratgewölbe), Basilika San Isidoro in León (bemalte Krypta), Notre Dame la Grande in Poitiers (1150), Sant’Ambrogio in Mailand (Atrium/Westportal um 1090), Kathedrale von Ely (südwestl. Querschiff um 1100)."
     ],
-    "bilder": [{"titel": "Notre Dame la Grande in Poitiers", "src": poitiers.url, "breite": 960, "hoehe": 768, "quelle": "https://commons.wikimedia.org/wiki/File:Poitiers_-_%C3%89glise_Notre-Dame_la_Grande_-_04.jpg", "urheber": "Benjamin Smith", "lizenz": "CC BY-SA 4.0"},
-      {"titel": "Saint-Sernin in Toulouse", "src": toulouse.url, "breite": 960, "hoehe": 536, "quelle": "https://commons.wikimedia.org/wiki/File:Basilique_Saint-Sernin_de_Toulouse_-_exposition_ouest-1-.jpg", "urheber": "Didier Descouens", "lizenz": "CC BY-SA 4.0"}]
+    "bilder": [{"titel": "Notre Dame la Grande in Poitiers", "src": new URL(poitiers.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 768, "quelle": "https://commons.wikimedia.org/wiki/File:Poitiers_-_%C3%89glise_Notre-Dame_la_Grande_-_04.jpg", "urheber": "Benjamin Smith", "lizenz": "CC BY-SA 4.0"},
+      {"titel": "Saint-Sernin in Toulouse", "src": new URL(toulouse.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 536, "quelle": "https://commons.wikimedia.org/wiki/File:Basilique_Saint-Sernin_de_Toulouse_-_exposition_ouest-1-.jpg", "urheber": "Didier Descouens", "lizenz": "CC BY-SA 4.0"}]
   },
   {
     "id": "gotik",
@@ -48,8 +48,8 @@ export const folien: Schulfolie[] = [
       "Baugeschichte: Notre-Dame de Paris & Reims (Königszeremonien); bedeutende deutsche Stadtpfarrkirchen: Marienkirchen Lübeck & Rostock, Ulmer Münster (Freiburger Münster erst spät Kathedrale); oft romanische Bauteile oder jahrhundertelang unvollendet (Ulmer Münster: obere Turmgeschosse; Kölner Dom & Prager Veitsdom: ca. zur Hälfte erst im 19. Jh. nach alten Plänen vollendet).",
       "Beispiele: Notre-Dame de Reims (Portale mit Wimpergen, Rosette), Dom zu Mailand (drittgrößte Kirche, größter Marmorbau), Kathedrale von Chartres (Kreuzbasilika, Kreuzrippengewölbe), Freiburger Münster (Maßwerkturm, Strebepfeiler), Kathedrale von Burgos (Vierungsturm), San Francesco d’Assisi Palermo (sizilianische Basilika), St. Lamberti Münster (Hallenkirche), Kathedrale von Salisbury (engl. Frühgotik), York Minster, Wool Church Lavenham/Suffolk (engl. Spätgotik)."
     ],
-    "bilder": [{"titel": "Kathedrale von Chartres", "src": chartres.url, "breite": 960, "hoehe": 733, "quelle": "https://commons.wikimedia.org/wiki/File:Notre_Dame_de_Chartres.jpg", "urheber": "Olvr", "lizenz": "CC BY-SA 3.0"},
-      {"titel": "Freiburger Münster", "src": freiburg.url, "breite": 960, "hoehe": 1280, "quelle": "https://commons.wikimedia.org/wiki/File:Freiburger_M%C3%BCnster_-_FaB.jpg", "urheber": "AskerovMi", "lizenz": "CC BY-SA 4.0"}]
+    "bilder": [{"titel": "Kathedrale von Chartres", "src": new URL(chartres.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 733, "quelle": "https://commons.wikimedia.org/wiki/File:Notre_Dame_de_Chartres.jpg", "urheber": "Olvr", "lizenz": "CC BY-SA 3.0"},
+      {"titel": "Freiburger Münster", "src": new URL(freiburg.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 1280, "quelle": "https://commons.wikimedia.org/wiki/File:Freiburger_M%C3%BCnster_-_FaB.jpg", "urheber": "AskerovMi", "lizenz": "CC BY-SA 4.0"}]
   },
   {
     "id": "renaissance",
@@ -62,8 +62,8 @@ export const folien: Schulfolie[] = [
       "Protestantischer Kirchenbau: Wortverkündigung im Mittelpunkt -> Sonderformen von Hallenkirchen (oft nur innen erkennbar): längs ausgerichtete Predigtkirchen und Querkirchen (Fokus auf Blick- und Hörrichtung zur Kanzel als rein evangelische Sakralbauform).",
       "Beispiele: Tübinger Schlosskirche (1535, Predigtkirche), Torgauer Schlosskirche (1544 von Martin Luther eingeweiht, Querkirche), Stuttgarter Schlosskirche (1562, Nachfolgebau), Kathedrale von Orléans (Baubeginn 1601)."
     ],
-    "bilder": [{"titel": "Torgauer Schlosskirche", "src": torgau.url, "breite": 960, "hoehe": 659, "quelle": "https://commons.wikimedia.org/wiki/File:Torgau_Schlosskirche_03.jpg", "urheber": "Photo: Andreas Praefcke", "lizenz": "CC BY 4.0"},
-      {"titel": "Kathedrale von Orléans", "src": orleans.url, "breite": 960, "hoehe": 1392, "quelle": "https://commons.wikimedia.org/wiki/File:Orl%C3%A9ans_Cathedral%2C_West_view_20170609_1.jpg", "urheber": "DXR", "lizenz": "CC BY-SA 4.0"}]
+    "bilder": [{"titel": "Torgauer Schlosskirche", "src": new URL(torgau.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 659, "quelle": "https://commons.wikimedia.org/wiki/File:Torgau_Schlosskirche_03.jpg", "urheber": "Photo: Andreas Praefcke", "lizenz": "CC BY 4.0"},
+      {"titel": "Kathedrale von Orléans", "src": new URL(orleans.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 1392, "quelle": "https://commons.wikimedia.org/wiki/File:Orl%C3%A9ans_Cathedral%2C_West_view_20170609_1.jpg", "urheber": "DXR", "lizenz": "CC BY-SA 4.0"}]
   },
   {
     "id": "barock",
@@ -76,8 +76,8 @@ export const folien: Schulfolie[] = [
       "Protestantismus im Barock: Bevorzugung von Querkirchen (Nähe zu Kanzel & Altar); neue reformierte Erfindung: Kanzelaltar.",
       "Beispiele: Stiftskirche St. Gallen, St.-Nikolaus-Kirche in Čakovec (Kroatien), St.-Nikolaus-Kirche in Prag, Santa Maria Zobenigo in Venedig."
     ],
-    "bilder": [{"titel": "Stiftskirche St. Gallen", "src": stgallen.url, "breite": 960, "hoehe": 640, "quelle": "https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_F%C3%BCrstabtei_img1.jpg", "urheber": "A.Savin", "lizenz": "FAL"},
-      {"titel": "St.-Nikolaus-Kirche in Prag", "src": prag.url, "breite": 960, "hoehe": 1280, "quelle": "https://commons.wikimedia.org/wiki/File:Praag%2C_Tsjechi%C3%AB_Aug_17%2C_2019_05-12-38_PM.jpeg", "urheber": "Bobby-John de Bot", "lizenz": "CC BY-SA 4.0"}]
+    "bilder": [{"titel": "Stiftskirche St. Gallen", "src": new URL(stgallen.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 640, "quelle": "https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_F%C3%BCrstabtei_img1.jpg", "urheber": "A.Savin", "lizenz": "FAL"},
+      {"titel": "St.-Nikolaus-Kirche in Prag", "src": new URL(prag.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 1280, "quelle": "https://commons.wikimedia.org/wiki/File:Praag%2C_Tsjechi%C3%AB_Aug_17%2C_2019_05-12-38_PM.jpeg", "urheber": "Bobby-John de Bot", "lizenz": "CC BY-SA 4.0"}]
   },
   {
     "id": "klassizismus",
@@ -90,8 +90,8 @@ export const folien: Schulfolie[] = [
       "Kolonialer Export: Kolonialbehörden & Missionare → weltweiter Kirchenbau nach europäischen Vorbildern.",
       "Beispiele: La Madeleine in Paris (1842, klassizistisch), Mariahilfkirche in München (1839, neugotisch)."
     ],
-    "bilder": [{"titel": "La Madeleine in Paris", "src": madeleine.url, "breite": 960, "hoehe": 640, "quelle": "https://commons.wikimedia.org/wiki/File:Eglise_de_la_Madeleine_2024.jpg", "urheber": "Callaway Kosine – de Suzannet", "lizenz": "CC BY 3.0"},
-      {"titel": "Mariahilfkirche in München", "src": mariahilf.url, "breite": 960, "hoehe": 1280, "quelle": "https://commons.wikimedia.org/wiki/File:Mariahilfkirche_Muenchen-02.JPG", "urheber": "AHert", "lizenz": "CC BY-SA 4.0"}]
+    "bilder": [{"titel": "La Madeleine in Paris", "src": new URL(madeleine.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 640, "quelle": "https://commons.wikimedia.org/wiki/File:Eglise_de_la_Madeleine_2024.jpg", "urheber": "Callaway Kosine – de Suzannet", "lizenz": "CC BY 3.0"},
+      {"titel": "Mariahilfkirche in München", "src": new URL(mariahilf.url, "https://epochen22.lovable.app").href, "breite": 960, "hoehe": 1280, "quelle": "https://commons.wikimedia.org/wiki/File:Mariahilfkirche_Muenchen-02.JPG", "urheber": "AHert", "lizenz": "CC BY-SA 4.0"}]
   },
   {
     "id": "moderne",
@@ -104,7 +104,7 @@ export const folien: Schulfolie[] = [
       "Merkmale: Beginn Anfang 20. Jh., Hochphase Nachkriegsmoderne; enorme Vielfalt; oft sichtbarer Beton, kaum Ornament, schnörkellose Oberflächen; Basilika im Rückgang; stattdessen unregelmäßiger Grundrisse, freier Konfigurationen oder Ensembles mehrerer Baukörper; Nutzung fast aller modernen Baustile.",
       "Beispiele: Herz-Jesu-Kirche in München (2000), Wotrubakirche Wien (1976), Nevigeser Wallfahrtsdom von Gottfried Böhm in Velbert (1968), Maria Regina Martyrum (Berlin), Kaiser-Wilhelm-Gedächtniskirche."
     ],
-    "bilder": [{"titel": "Wotrubakirche Wien", "src": wotruba.url, "breite": 1280, "hoehe": 853, "quelle": "https://commons.wikimedia.org/wiki/File:Wien_-_Wotrubakirche_%285%29.JPG", "urheber": "C.Stadler/Bwag", "lizenz": "CC BY-SA 4.0"},
-      {"titel": "Nevigeser Wallfahrtsdom", "src": neviges.url, "breite": 1280, "hoehe": 871, "quelle": "https://commons.wikimedia.org/wiki/File:Gottfried_b%C3%B6hm%2C_pilgrimage_church%2C_neviges_1963-1972_-_02.jpg", "urheber": "seier+seier", "lizenz": "CC BY 2.0"}]
+    "bilder": [{"titel": "Wotrubakirche Wien", "src": new URL(wotruba.url, "https://epochen22.lovable.app").href, "breite": 1280, "hoehe": 853, "quelle": "https://commons.wikimedia.org/wiki/File:Wien_-_Wotrubakirche_%285%29.JPG", "urheber": "C.Stadler/Bwag", "lizenz": "CC BY-SA 4.0"},
+      {"titel": "Nevigeser Wallfahrtsdom", "src": new URL(neviges.url, "https://epochen22.lovable.app").href, "breite": 1280, "hoehe": 871, "quelle": "https://commons.wikimedia.org/wiki/File:Gottfried_b%C3%B6hm%2C_pilgrimage_church%2C_neviges_1963-1972_-_02.jpg", "urheber": "seier+seier", "lizenz": "CC BY 2.0"}]
   }
 ];

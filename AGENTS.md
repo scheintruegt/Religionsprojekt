@@ -34,3 +34,4 @@ use the editor.
 - Keep the epoch content in src/lib/epochen.ts and presentation markup in src/routes/index.tsx so visual revisions do not change educational content.
 - Keep the current section in the validated `folie` URL search parameter so shared links and reloads retain the presentation position.
 - Store church photos as CDN asset pointers and keep captions, dimensions, and license attribution with the epoch data so images remain stable and traceable.
+- Resolve CDN asset pointer URLs against the published Lovable origin, not the current host, because standalone Cloudflare deployments do not serve the Lovable asset proxy.
