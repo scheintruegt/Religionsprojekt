@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, type ReactNode, type TouchEvent } from "react";
 import { folien } from "@/lib/epochen";
 import { z } from "zod";
 
 export const Route = createFileRoute("/")({
-  validateSearch: z.object({ folie: z.number().int().default(1).catch(1) }),
+  validateSearch: z.object({ folie: z.number().int().default(1).catch(1), ansicht: z.string().optional() }),
   head: () => ({ meta: [
     { title: "Kirchenbau im Wandel der Zeit" },
     { name: "description", content: "Schulpräsentation für den Religionsunterricht: von der Romanik bis zur Moderne." },
@@ -18,12 +19,125 @@ export const Route = createFileRoute("/")({
 const quellen = folien.flatMap((f) => f.bilder.map((bild) => ({ ...bild, epoche: f.name })));
 const abschnitte = [...folien.map((f) => f.name), "Bildquellen"];
 
-function Index() {
-  const { folie } = Route.useSearch();
-  const gesamt = abschnitte.length;
-  const aktiv = Math.max(1, Math.min(gesamt, folie));
+/** Feste 1920×1080-Bühne (Keynote-Breitbild 16:9), die auf die verfügbare Breite skaliert wird. */
+function Buehne({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const anpassen = () => el.style.setProperty("--slide-scale", String(el.clientWidth / 1920));
+    anpassen();
+    const beobachter = new ResizeObserver(anpassen);
+    beobachter.observe(el);
+    return () => beobachter.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="slide-stage">
+      <div className="slide-content">{children}</div>
+    </div>
+  );
+}
+
+function Folie({ aktiv, gesamt }: { aktiv: number; gesamt: number }) {
   const e = folien[aktiv - 1];
   const nummer = String(aktiv).padStart(2, "0");
+  if (aktiv === 1) {
+    return (
+      <article aria-label={`Folie ${aktiv}`} className="relative flex h-full flex-col justify-center overflow-hidden bg-header-gradient px-[120px] text-header-foreground">
+        <span aria-hidden="true" className="pointer-events-none absolute -right-[20px] -top-[90px] font-serif text-[560px] font-bold leading-none text-header-foreground/5">{nummer}</span>
+        <p className="slide-kicker relative font-semibold text-highlight">Religionsunterricht</p>
+        <div className="relative mt-[36px] h-[8px] w-[120px] rounded-full bg-highlight" />
+        <h1 className="slide-title-lg relative mt-[40px] max-w-[1400px] font-serif font-semibold">Kirchenbau im Wandel der Zeit</h1>
+        <p className="slide-body-lg relative mt-[36px] text-header-foreground/75">Von der Romanik bis zur Moderne</p>
+        <ul aria-label="Epochen" className="slide-body relative mt-[72px] flex flex-wrap gap-x-[56px] gap-y-[16px] border-t border-header-foreground/15 pt-[36px] text-header-foreground/85">
+          {folien.slice(1).map((f, i) => (
+            <li key={f.id} className="flex items-baseline gap-[14px]"><span className="font-serif font-semibold text-highlight">{String(i + 1).padStart(2, "0")}</span>{f.name}</li>
+          ))}
+        </ul>
+      </article>
+    );
+  }
+  return (
+    <article aria-label={`Folie ${aktiv}`} className="relative flex h-full flex-col overflow-hidden bg-card px-[96px] pb-[56px] pt-[64px] text-card-foreground">
+      <span aria-hidden="true" className="pointer-events-none absolute -top-[50px] right-[40px] font-serif text-[340px] font-bold leading-none text-primary/10">{nummer}</span>
+      <p className="slide-kicker relative font-semibold text-primary">Kirchenbau im Wandel der Zeit · {aktiv} / {gesamt}</p>
+      <h1 className="slide-title relative mt-[14px] max-w-[1500px] font-serif font-semibold">{e ? e.titel : "Bildquellen"}</h1>
+      <div className="mt-[22px] h-[7px] w-[120px] shrink-0 rounded-full bg-highlight" />
+      {e ? (
+        <div className="relative mt-[40px] grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_520px] items-start gap-[64px]">
+          <ul className="divide-y divide-border">
+            {e.punkte.map((punkt) => {
+              const separator = punkt.indexOf(":");
+              return <li key={punkt} className="slide-body py-[15px] first:pt-0 last:pb-0">{separator >= 0 ? <><strong className="font-semibold text-primary">{punkt.slice(0, separator)}:</strong> {punkt.slice(separator + 1)}</> : punkt}</li>;
+            })}
+          </ul>
+          <aside aria-label="Kirchenbilder" className="grid gap-[24px]">
+            {e.bilder.map((bild, i) => (
+              <figure key={bild.titel} className="overflow-hidden rounded-[18px] border border-border bg-muted shadow-card">
+                <img src={bild.src} alt={bild.titel} width={bild.breite} height={bild.hoehe} fetchPriority={i === 0 ? "high" : "auto"} loading="eager" className="h-[270px] w-full object-contain" />
+                <figcaption className="slide-caption border-t border-border bg-card px-[20px] py-[12px] font-medium">{bild.titel}</figcaption>
+              </figure>
+            ))}
+          </aside>
+        </div>
+      ) : (
+        <ul aria-label="Bildquellen" className="relative mt-[36px] grid grid-cols-2 gap-x-[72px]">
+          {quellen.map((bild) => (
+            <li key={bild.titel} className="border-b border-border py-[13px]">
+              <p className="slide-source"><span className="font-semibold">{bild.titel}</span> <span className="text-muted-foreground">({bild.epoche})</span></p>
+              <a href={bild.quelle} target="_blank" rel="noopener noreferrer" className="school-control slide-chrome mt-[4px] block truncate text-muted-foreground underline underline-offset-4">{bild.urheber} · {bild.lizenz} · Wikimedia Commons</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}
+
+function Index() {
+  const { folie, ansicht } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const gesamt = abschnitte.length;
+  const aktiv = Math.max(1, Math.min(gesamt, folie));
+  const rein = ansicht === "rein";
+  const ziel = (n: number) => (rein ? { folie: n, ansicht: "rein" } : { folie: n });
+  const wischStart = useRef<number | null>(null);
+
+  useEffect(() => {
+    const taste = (ev: KeyboardEvent) => {
+      if (ev.key === "ArrowRight" && aktiv < gesamt) void navigate({ to: ".", search: ziel(aktiv + 1) });
+      if (ev.key === "ArrowLeft" && aktiv > 1) void navigate({ to: ".", search: ziel(aktiv - 1) });
+      if (ev.key === "Escape" && rein) void navigate({ to: ".", search: { folie: aktiv } });
+    };
+    window.addEventListener("keydown", taste);
+    return () => window.removeEventListener("keydown", taste);
+  });
+
+  const wisch = {
+    onTouchStart: (ev: TouchEvent) => { wischStart.current = ev.touches[0]?.clientX ?? null; },
+    onTouchEnd: (ev: TouchEvent) => {
+      const start = wischStart.current;
+      const ende = ev.changedTouches[0]?.clientX;
+      wischStart.current = null;
+      if (start === null || ende === undefined || Math.abs(ende - start) < 60) return;
+      const n = ende < start ? aktiv + 1 : aktiv - 1;
+      if (n >= 1 && n <= gesamt) void navigate({ to: ".", search: ziel(n) });
+    },
+  };
+
+  if (rein) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center bg-header font-sans" {...wisch}>
+        <main className="relative w-[min(100vw,calc(100dvh*16/9))]">
+          <Buehne><Folie aktiv={aktiv} gesamt={gesamt} /></Buehne>
+          {aktiv > 1 && <Link to="/" search={ziel(aktiv - 1)} aria-label="Vorherige Folie" className="absolute inset-y-0 left-0 w-1/3" />}
+          {aktiv < gesamt && <Link to="/" search={ziel(aktiv + 1)} aria-label="Nächste Folie" className="absolute inset-y-0 right-0 w-1/3" />}
+        </main>
+        <Link to="/" search={{ folie: aktiv }} aria-label="Screenshot-Ansicht schließen" className="school-control fixed right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-header-foreground/15 text-sm text-header-foreground/70">✕</Link>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="bg-header-gradient text-header-foreground">
@@ -44,60 +158,11 @@ function Index() {
           <div className="h-full bg-highlight" style={{ width: `${(aktiv / gesamt) * 100}%` }} />
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-5 py-4 sm:px-8">
-        {aktiv === 1 ? (
-          <article aria-label={`Folie ${aktiv}`} className="relative overflow-hidden rounded-2xl bg-header-gradient p-6 text-header-foreground shadow-card sm:p-10">
-            <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-6 font-serif text-[8rem] font-bold leading-none text-header-foreground/5 sm:text-[14rem]">{nummer}</span>
-            <p className="relative text-xs font-medium uppercase tracking-[0.25em] text-header-foreground/70">Folie {aktiv} / {gesamt}</p>
-            <div className="relative flex flex-col justify-center py-8 sm:py-10">
-              <div className="mb-6 h-1 w-16 rounded-full bg-highlight" />
-              <h1 className="max-w-3xl font-serif text-5xl font-semibold leading-none sm:text-6xl">Kirchenbau im Wandel der Zeit</h1>
-              <p className="mt-5 text-lg text-header-foreground/75">Von der Romanik bis zur Moderne (Religionsunterricht)</p>
-              <ul aria-label="Epochen" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-header-foreground/15 pt-5 text-sm text-header-foreground/80">
-                {folien.slice(1).map((f, i) => (
-                  <li key={f.id} className="flex items-baseline gap-2"><span className="font-serif text-lg font-semibold text-highlight">{String(i + 1).padStart(2, "0")}</span>{f.name}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ) : (
-          <article aria-label={`Folie ${aktiv}`} className="relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-card sm:px-8 sm:py-5">
-            <span aria-hidden="true" className="pointer-events-none absolute -right-1 -top-4 font-serif text-[5rem] font-bold leading-none text-primary/10 sm:text-[8rem]">{nummer}</span>
-            <p className="relative text-xs font-medium uppercase tracking-[0.25em] text-primary">Folie {aktiv} / {gesamt}</p>
-            <h1 className="relative mt-1 max-w-3xl font-serif text-3xl font-semibold leading-tight sm:text-4xl">{e ? e.titel : "Bildquellen"}</h1>
-            <div className="mt-3 h-1 w-16 rounded-full bg-highlight" />
-            {e ? (
-              <div className="relative mt-5 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_210px]">
-                <ul className="divide-y divide-border">
-                  {e.punkte.map((punkt) => {
-                    const separator = punkt.indexOf(":");
-                    return <li key={punkt} className="py-2 text-base leading-snug first:pt-0 last:pb-0">{separator >= 0 ? <><strong className="font-semibold text-primary">{punkt.slice(0, separator)}:</strong> {punkt.slice(separator + 1)}</> : punkt}</li>;
-                  })}
-                </ul>
-                <aside aria-label="Kirchenbilder" className="grid grid-cols-2 gap-3 md:grid-cols-1">
-                  {e.bilder.map((bild, i) => (
-                    <figure key={bild.titel} className="overflow-hidden rounded-xl border border-border bg-muted shadow-card">
-                      <img src={bild.src} alt={bild.titel} width={bild.breite} height={bild.hoehe} fetchPriority={i === 0 ? "high" : "auto"} loading="eager" className="aspect-[16/10] h-auto w-full object-contain" />
-                      <figcaption className="border-t border-border bg-card px-3 py-1.5 text-sm font-medium leading-snug">{bild.titel}</figcaption>
-                    </figure>
-                  ))}
-                </aside>
-              </div>
-            ) : (
-              <ul aria-label="Bildquellen" className="relative mt-5 grid gap-x-8 sm:grid-cols-2">
-                {quellen.map((bild) => (
-                  <li key={bild.titel} className="border-b border-border py-2 text-sm leading-snug">
-                    <span className="font-semibold">{bild.titel}</span> <span className="text-muted-foreground">({bild.epoche})</span>
-                    <a href={bild.quelle} target="_blank" rel="noopener noreferrer" className="school-control block text-xs text-muted-foreground underline underline-offset-2">{bild.urheber} · {bild.lizenz} · Wikimedia Commons</a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </article>
-        )}
-        <div className="mt-3 flex items-center justify-between gap-4">
+      <main className="mx-auto w-full max-w-[calc((100dvh-12.5rem)*16/9)] px-3 py-3" {...wisch}>
+        <div className="border border-border shadow-card"><Buehne><Folie aktiv={aktiv} gesamt={gesamt} /></Buehne></div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           {aktiv > 1 ? <Link to="/" search={{ folie: aktiv - 1 }} className="school-control rounded-full border border-border bg-card px-5 py-2 text-sm font-medium shadow-card">← Vorher</Link> : <button disabled className="rounded-full border border-border bg-card px-5 py-2 text-sm text-muted-foreground opacity-50">← Vorher</button>}
-          <span className="font-serif text-lg text-muted-foreground">{aktiv} von {gesamt}</span>
+          <Link to="/" search={{ folie: aktiv, ansicht: "rein" }} className="school-control rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-card">Nur Folie (für Screenshot)</Link>
           {aktiv < gesamt ? <Link to="/" search={{ folie: aktiv + 1 }} className="school-control rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground shadow-card">Nachher →</Link> : <button disabled className="rounded-full bg-primary px-5 py-2 text-sm text-primary-foreground opacity-50">Nachher →</button>}
         </div>
       </main>

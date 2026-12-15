@@ -10,3 +10,5 @@
 - [x] Bildadressen für Hosting außerhalb von Lovable korrigieren.
 - [x] Alle zwölf Bildadressen prüfen und die Korrektur probeweise im Browser auf Cloudflare bestätigen.
 - [ ] Neue Version auf Cloudflare bereitstellen (wartet auf erneutes Deployment durch den Nutzer).
+
+- [x] Folien auf Keynote-Breitbild 16:9 umstellen, Screenshot-Ansicht ohne Navigation, alle acht Folien prüfen.
