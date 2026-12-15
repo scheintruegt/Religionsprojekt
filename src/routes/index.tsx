@@ -16,6 +16,9 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+/** Vorab erzeugte PDF-Datei aller Folien; nach Inhalts- oder Designänderungen mit scripts/export-pdf.py neu erzeugen. */
+const PDF_DATEI = "/downloads/kirchenbau-folien.pdf";
+
 const quellen = folien.flatMap((f) => f.bilder.map((bild) => ({ ...bild, epoche: f.name })));
 const abschnitte = [...folien.map((f) => f.name), "Bildquellen"];
 
@@ -125,6 +128,16 @@ function Index() {
     },
   };
 
+  if (ansicht === "druck") {
+    return (
+      <main aria-label="Druckansicht aller Folien" className="bg-card font-sans">
+        {abschnitte.map((name, i) => (
+          <div key={name} className="slide-content slide-print"><Folie aktiv={i + 1} gesamt={gesamt} /></div>
+        ))}
+      </main>
+    );
+  }
+
   if (rein) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-header font-sans" {...wisch}>
@@ -162,7 +175,10 @@ function Index() {
         <div className="border border-border shadow-card"><Buehne><Folie aktiv={aktiv} gesamt={gesamt} /></Buehne></div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           {aktiv > 1 ? <Link to="/" search={{ folie: aktiv - 1 }} className="school-control rounded-full border border-border bg-card px-5 py-2 text-sm font-medium shadow-card">← Vorher</Link> : <button disabled className="rounded-full border border-border bg-card px-5 py-2 text-sm text-muted-foreground opacity-50">← Vorher</button>}
-          <Link to="/" search={{ folie: aktiv, ansicht: "rein" }} className="school-control rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-card">Nur Folie (für Screenshot)</Link>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Link to="/" search={{ folie: aktiv, ansicht: "rein" }} className="school-control rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-card">Nur Folie (für Screenshot)</Link>
+            <a href={PDF_DATEI} download="kirchenbau-folien.pdf" className="school-control rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-card">Alle Folien als PDF</a>
+          </div>
           {aktiv < gesamt ? <Link to="/" search={{ folie: aktiv + 1 }} className="school-control rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground shadow-card">Nachher →</Link> : <button disabled className="rounded-full bg-primary px-5 py-2 text-sm text-primary-foreground opacity-50">Nachher →</button>}
         </div>
       </main>

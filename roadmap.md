@@ -12,3 +12,4 @@
 - [ ] Neue Version auf Cloudflare bereitstellen (wartet auf erneutes Deployment durch den Nutzer).
 
 - [x] Folien auf Keynote-Breitbild 16:9 umstellen, Screenshot-Ansicht ohne Navigation, alle acht Folien prüfen.
+- [x] PDF-Export aller acht Folien im 16:9-Format einbauen und prüfen.

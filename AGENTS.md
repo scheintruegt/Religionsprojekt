@@ -36,3 +36,4 @@ use the editor.
 - Store church photos as CDN asset pointers and keep captions, dimensions, and license attribution with the epoch data so images remain stable and traceable.
 - Resolve CDN asset pointer URLs against the published Lovable origin, not the current host, because standalone Cloudflare deployments do not serve the Lovable asset proxy.
 - Render every slide on the fixed 1920×1080 `.slide-content` stage and size its text with the `--slide-*` tokens in src/styles.css, never viewport-relative utilities, so screenshots match Keynote's 16:9 format at any screen size.
+- The PDF download is a prebuilt file in public/downloads generated from the `?ansicht=druck` print view; rerun scripts/export-pdf.py after any slide content or design change so the PDF never goes stale.

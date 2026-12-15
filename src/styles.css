@@ -201,3 +201,7 @@
 .slide-caption { font-size: var(--slide-caption); line-height: 1.25; }
 .slide-kicker { font-size: var(--slide-kicker); line-height: 1.1; letter-spacing: 0.2em; text-transform: uppercase; }
 .slide-chrome { font-size: var(--slide-chrome); line-height: 1.2; }
+
+/* Druckansicht für den PDF-Export: jede Folie unskaliert als eigene 16:9-Seite. */
+.slide-print { position: relative; left: 0; top: 0; margin: 0; transform: none; break-after: page; print-color-adjust: exact; }
+@page { size: 1920px 1080px; margin: 0; }
