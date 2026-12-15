@@ -70,6 +70,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-highlight: var(--highlight);
+  --shadow-card: var(--shadow-card);
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -88,13 +92,18 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.975 0.004 250);
+  --background: oklch(0.965 0.008 250);
+  --header: oklch(0.25 0.05 255);
+  --header-foreground: oklch(0.98 0.005 250);
+  --highlight: oklch(0.8 0.1 80);
+  --gradient-header: linear-gradient(135deg, oklch(0.22 0.05 258), oklch(0.36 0.07 248));
+  --shadow-card: 0 12px 32px -18px color-mix(in oklab, var(--header) 45%, transparent);
   --foreground: oklch(0.27 0.02 250);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.27 0.02 250);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.46 0.055 250);
+  --primary: oklch(0.42 0.085 252);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
@@ -106,7 +115,7 @@
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.88 0.008 250);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --ring: oklch(0.65 0.12 250);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -165,9 +174,14 @@
 
   body {
     background-color: var(--color-background);
-    color: var(--color-foreground);
+    color: var(--color-foreground);    font-variant-numeric: lining-nums;
   }
 }
 
-.school-control:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@utility bg-header-gradient {
+  background-image: var(--gradient-header);
+  background-color: var(--header);
+}
+
+.school-control:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .school-control:hover { opacity: 0.85; }
